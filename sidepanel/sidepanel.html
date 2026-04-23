@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebMCP Nano</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header>
+      <h1>WebMCP Nano</h1>
+      <div class="status-row">
+        <span id="nano-status" class="pill">Nano: checking…</span>
+        <span id="tools-status" class="pill">Tools: —</span>
+        <button id="refresh-btn" title="Refresh tools" aria-label="Refresh">↻</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Available tools</h2>
+      <div id="tools-list" class="tools-list">
+        <p class="muted">No tools loaded yet.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Call a tool directly</h2>
+      <label for="tool-select">Tool</label>
+      <select id="tool-select">
+        <option value="">— select a tool —</option>
+      </select>
+      <label for="args-input">Arguments (JSON)</label>
+      <textarea id="args-input" spellcheck="false" rows="8" placeholder="{}"></textarea>
+      <div class="btn-row">
+        <button id="call-direct-btn" class="primary">Call tool</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Ask Gemini Nano</h2>
+      <p class="muted">Describe what you want. Nano picks a tool and arguments.</p>
+      <textarea id="prompt-input" rows="3" placeholder="e.g. search the catalog for blue mugs"></textarea>
+      <div class="btn-row">
+        <button id="ask-nano-btn" class="primary">Route with Nano</button>
+        <label class="inline">
+          <input type="checkbox" id="auto-run-check" checked />
+          auto-run selected tool
+        </label>
+      </div>
+      <div id="nano-explain" class="muted" hidden></div>
+    </section>
+
+    <section class="card">
+      <h2>Result</h2>
+      <pre id="result-output" class="result">—</pre>
+    </section>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

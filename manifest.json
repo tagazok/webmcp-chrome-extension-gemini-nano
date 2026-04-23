@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "WebMCP Nano",
+  "version": "0.1.0",
+  "description": "List and call WebMCP tools from a side panel, using Gemini Nano via the Prompt API to route natural-language prompts to tools.",
+  "minimum_chrome_version": "131",
+  "permissions": ["sidePanel", "scripting", "activeTab", "tabs", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Open WebMCP Nano"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/bridge.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["content/page-probe.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
