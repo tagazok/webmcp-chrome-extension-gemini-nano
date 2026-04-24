@@ -1,4 +1,5 @@
 import { checkAvailability, routeToTool } from './nano.js';
+import { highlightJson } from './highlight.js';
 
 const els = {
   nanoStatus: document.getElementById('nano-status'),
@@ -102,7 +103,7 @@ function renderTools() {
 
   els.toolsList.innerHTML = tools
     .map((t, i) => {
-      const schemaText = JSON.stringify(t.inputSchema || { type: 'object' }, null, 2);
+      const schemaHtml = highlightJson(t.inputSchema || { type: 'object' });
       return `
         <div class="tool-item">
           <header data-idx="${i}">
@@ -110,7 +111,7 @@ function renderTools() {
             <span class="muted">▾</span>
           </header>
           <div class="tool-desc">${escapeHtml(t.description || 'No description')}</div>
-          <pre class="tool-schema" hidden>${escapeHtml(schemaText)}</pre>
+          <pre class="tool-schema" hidden>${schemaHtml}</pre>
         </div>
       `;
     })
@@ -181,10 +182,15 @@ async function onAskNano() {
     if (els.autoRunCheck.checked) {
       await callTool(decision.tool, decision.args || {});
     } else {
-      showResult(
-        `Nano picked: ${decision.tool}\nArgs: ${JSON.stringify(decision.args, null, 2)}\n\n` +
-          `Click "Call tool" to run.`
-      );
+      const preview = {
+        picked: decision.tool,
+        args: decision.args || {},
+      };
+      els.resultOutput.innerHTML =
+        highlightJson(preview) +
+        '\n\n<span class="muted">Click "Call tool" to run.</span>';
+      els.resultOutput.classList.remove('err');
+      els.resultOutput.classList.add('ok');
     }
   } catch (err) {
     showResult(String(err.message || err), true);
@@ -198,7 +204,7 @@ async function callTool(name, args) {
   try {
     const resp = await sendToContent({ action: 'callTool', name, args });
     if (!resp?.ok) throw new Error(resp?.error || 'call failed');
-    showResult(JSON.stringify(resp.result, null, 2));
+    showResultJson(resp.result);
   } catch (err) {
     showResult(String(err.message || err), true);
   }
@@ -220,6 +226,12 @@ function showResult(text, isError = false) {
   els.resultOutput.textContent = text;
   els.resultOutput.classList.toggle('err', !!isError);
   els.resultOutput.classList.toggle('ok', !isError);
+}
+
+function showResultJson(value) {
+  els.resultOutput.innerHTML = highlightJson(value);
+  els.resultOutput.classList.remove('err');
+  els.resultOutput.classList.add('ok');
 }
 
 function setPill(el, kind, text) {

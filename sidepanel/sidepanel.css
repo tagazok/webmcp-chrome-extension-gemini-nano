@@ -195,3 +195,14 @@ button.primary:hover:not(:disabled) { background: var(--accent); border-color: v
   border: 1px dashed var(--border);
   border-radius: 6px;
 }
+
+/* JSON syntax highlighting */
+.tool-schema, .result {
+  color: #c9cdd8;
+}
+.json-key    { color: #7bb8ff; }          /* keys: soft blue */
+.json-string { color: #8fd69a; }          /* strings: green */
+.json-number { color: #ffb454; }          /* numbers: amber */
+.json-bool   { color: #d89cff; font-weight: 600; } /* booleans: purple */
+.json-null   { color: #ff9aa2; font-style: italic; } /* null: pink */
+.json-punct  { color: #6c7283; }          /* braces, brackets, commas, colons */
